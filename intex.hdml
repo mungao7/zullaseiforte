@@ -1,0 +1,299 @@
+title:Spazio di Calma Interattivo:index.html
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Oasi di Calma - Il tuo spazio sicuro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Quicksand:wght@300..700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #e0f2fe 0%, #e2f1e7 100%);
+            overscroll-behavior: none;
+        }
+        h1, h2, h3, .font-title {
+            font-family: 'Fredoka', sans-serif;
+        }
+        
+        /* Animazione bolle pluriball */
+        .bubble {
+            transition: transform 0.1s ease, background-color 0.2s ease;
+        }
+        .bubble:active {
+            transform: scale(0.85);
+        }
+        .bubble.popped {
+            background-color: #e2e8f0 !important;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.1) !important;
+            border-color: transparent !important;
+        }
+
+        /* Effetti di transizione per le pagine */
+        .page-content {
+            display: none;
+        }
+        .page-content.active {
+            display: block;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Animazione per la distruzione del pensiero */
+        @keyframes disintegrate {
+            0% { opacity: 1; transform: scale(1) rotate(0deg); filter: blur(0); }
+            50% { filter: blur(2px); }
+            100% { opacity: 0; transform: scale(0) rotate(15deg); filter: blur(10px); }
+        }
+        .disintegrate-effect {
+            animation: disintegrate 1.8s forwards ease-in-out;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between p-4 pb-20 md:pb-6 select-none">
+
+    <header class="text-center max-w-md mx-auto w-full mt-2 mb-2">
+        <h1 class="text-2xl md:text-3xl text-slate-700 font-bold tracking-wide flex items-center justify-center gap-2">
+            <i class="fa-solid fa-wind text-sky-400"></i> Oasi di Calma
+        </h1>
+        <p class="text-xs md:text-sm text-slate-500 mt-1">Un posto sicuro per respirare e lasciare andare.</p>
+    </header>
+
+    <main class="flex-grow flex items-center justify-center max-w-lg mx-auto w-full">
+        
+        <div id="page-home" class="page-content active w-full">
+            <div class="bg-white/80 backdrop-blur-md rounded-3xl p-6 shadow-xl border border-white/50 text-center">
+                
+                <div class="mb-4 py-2 px-4 bg-sky-100/80 border border-sky-200 rounded-full text-sky-700 font-bold text-sm flex items-center justify-center gap-2 shadow-sm">
+                    <i class="fa-solid fa-star text-amber-400"></i>
+                    <span>Zulla sei forte</span>
+                    <i class="fa-solid fa-star text-amber-400"></i>
+                </div>
+
+                <h2 class="text-xl font-bold text-slate-700 mb-2">Come ti senti in questo momento?</h2>
+                <p class="text-sm text-slate-500 mb-6">Scegli l'attività che ti attira di più per ritrovare l'equilibrio.</p>
+                
+                <div class="grid grid-cols-2 gap-4">
+                    <button onclick="navigateTo('breathe')" class="p-4 bg-sky-100 hover:bg-sky-200 border border-sky-200 rounded-2xl flex flex-col items-center gap-2 transition-all">
+                        <span class="text-2xl">🌬️</span>
+                        <span class="font-bold text-sm text-sky-800">Soffio Calmo</span>
+                    </button>
+                    <button onclick="navigateTo('vent')" class="p-4 bg-emerald-100 hover:bg-emerald-200 border border-emerald-200 rounded-2xl flex flex-col items-center gap-2 transition-all">
+                        <span class="text-2xl">🔥</span>
+                        <span class="font-bold text-sm text-emerald-800">Brucia l'Ansia</span>
+                    </button>
+                    <button onclick="navigateTo('bubble')" class="p-4 bg-purple-100 hover:bg-purple-200 border border-purple-200 rounded-2xl flex flex-col items-center gap-2 transition-all">
+                        <span class="text-2xl">🫧</span>
+                        <span class="font-bold text-sm text-purple-800">Pluriball Zen</span>
+                    </button>
+                    <button onclick="navigateTo('draw')" class="p-4 bg-amber-100 hover:bg-amber-200 border border-amber-200 rounded-2xl flex flex-col items-center gap-2 transition-all">
+                        <span class="text-2xl">✨</span>
+                        <span class="font-bold text-sm text-amber-800">Tratto Fluido</span>
+                    </button>
+                </div>
+
+                <div class="mt-6 p-4 bg-slate-50 rounded-2xl border border-slate-100">
+                    <p class="text-sm italic text-slate-600" id="daily-quote">"Fai un respiro profondo. Sei qui, al sicuro, nel presente."</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="page-breathe" class="page-content w-full">
+            <div class="bg-white/80 backdrop-blur-md rounded-3xl p-6 shadow-xl border border-white/50 text-center flex flex-col items-center">
+                
+                <div class="mb-4 py-2 px-4 bg-sky-100/80 border border-sky-200 rounded-full text-sky-700 font-bold text-sm flex items-center justify-center gap-2 shadow-sm w-full">
+                    <i class="fa-solid fa-star text-amber-400"></i>
+                    <span>Zulla sei forte</span>
+                    <i class="fa-solid fa-star text-amber-400"></i>
+                </div>
+
+                <h2 class="text-xl font-bold text-slate-700 mb-4">La tua respirazione</h2>
+                
+                <div class="flex gap-2 mb-6 bg-slate-100 p-1 rounded-full text-xs">
+                    <button id="btn-ry-relax" onclick="setBreathingRythmn('relax')" class="px-3 py-1.5 rounded-full font-bold bg-white text-sky-600 shadow-sm transition-all">Rilassante (4-4-4)</button>
+                    <button id="btn-ry-panic" onclick="setBreathingRythmn('panic')" class="px-3 py-1.5 rounded-full font-bold text-slate-500 transition-all">Ansia Acuta (3-3-3)</button>
+                </div>
+
+                <div class="h-56 flex items-center justify-center relative w-full mb-6">
+                    <div id="breathe-circle" class="w-24 h-24 rounded-full flex items-center justify-center text-white font-bold transition-transform duration-1000 ease-in-out shadow-lg">
+                        <span id="breathe-instruction-text" class="text-sm tracking-wide">Inizia</span>
+                    </div>
+                </div>
+
+                <div class="flex gap-4 w-full">
+                    <button onclick="toggleBreathingSystem()" id="btn-breath-trigger" class="flex-grow py-3 bg-sky-500 hover:bg-sky-600 text-white rounded-xl font-bold shadow-md transition-all">
+                        Inizia il ciclo
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="page-vent" class="page-content w-full">
+            <div class="bg-white/80 backdrop-blur-md rounded-3xl p-6 shadow-xl border border-white/50 text-center">
+                
+                <div class="mb-4 py-2 px-4 bg-sky-100/80 border border-sky-200 rounded-full text-sky-700 font-bold text-sm flex items-center justify-center gap-2 shadow-sm">
+                    <i class="fa-solid fa-star text-amber-400"></i>
+                    <span>Zulla sei forte</span>
+                    <i class="fa-solid fa-star text-amber-400"></i>
+                </div>
+
+                <h2 class="text-xl font-bold text-slate-700 mb-2">Lascia andare i pensieri</h2>
+                <p class="text-xs text-slate-500 mb-4">Scrivi qui sotto qualunque preoccupazione o rabbia tu stia provando. Poi guardala svanire per sempre.</p>
+                
+                <div class="relative mb-4" id="vent-textarea-container">
+                    <textarea id="vent-input" placeholder="Scrivi qui tutto quello che ti passa per la testa..." class="w-full h-36 p-4 rounded-2xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-300 resize-none bg-slate-50/50 text-slate-700 placeholder-slate-400"></textarea>
+                </div>
+
+                <div class="flex gap-3">
+                    <button onclick="shredThought()" class="flex-grow py-3 bg-red-400 hover:bg-red-500 text-white rounded-xl font-bold shadow-md transition-all flex items-center justify-center gap-2 text-xs md:text-sm">
+                        <i class="fa-solid fa-fire"></i> Brucia Pensiero
+                    </button>
+                    <button onclick="dissolveThought()" class="flex-grow py-3 bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl font-bold shadow-md transition-all flex items-center justify-center gap-2 text-xs md:text-sm">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> Dissolvi nel Vento
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="page-bubble" class="page-content w-full">
+            <div class="bg-white/80 backdrop-blur-md rounded-3xl p-6 shadow-xl border border-white/50 text-center">
+                
+                <div class="mb-4 py-2 px-4 bg-sky-100/80 border border-sky-200 rounded-full text-sky-700 font-bold text-sm flex items-center justify-center gap-2 shadow-sm">
+                    <i class="fa-solid fa-star text-amber-400"></i>
+                    <span>Zulla sei forte</span>
+                    <i class="fa-solid fa-star text-amber-400"></i>
+                </div>
+
+                <div class="flex justify-between items-center mb-4">
+                    <h2 class="text-xl font-bold text-slate-700">Pluriball Zen</h2>
+                    <button onclick="resetPluriball()" class="px-3 py-1 bg-purple-100 hover:bg-purple-200 text-purple-700 text-xs rounded-full font-bold transition-all">
+                        <i class="fa-solid fa-rotate-left"></i> Rigenera
+                    </button>
+                </div>
+                <p class="text-xs text-slate-500 mb-4">Focalizza l'attenzione sulle dita. Premi e scoppia le bolle con calma.</p>
+                
+                <div class="grid grid-cols-5 gap-3 p-4 bg-purple-50/50 rounded-2xl border border-purple-100" id="pluriball-grid">
+                    </div>
+            </div>
+        </div>
+
+        <div id="page-draw" class="page-content w-full">
+            <div class="bg-white/80 backdrop-blur-md rounded-3xl p-4 shadow-xl border border-white/50 text-center">
+                
+                <div class="mb-3 py-2 px-4 bg-sky-100/80 border border-sky-200 rounded-full text-sky-700 font-bold text-sm flex items-center justify-center gap-2 shadow-sm">
+                    <i class="fa-solid fa-star text-amber-400"></i>
+                    <span>Zulla sei forte</span>
+                    <i class="fa-solid fa-star text-amber-400"></i>
+                </div>
+
+                <div class="flex justify-between items-center mb-2">
+                    <h2 class="text-lg font-bold text-slate-700">Tratto Fluido</h2>
+                    <button onclick="clearCanvas()" class="px-2 py-1 bg-amber-100 hover:bg-amber-200 text-amber-700 text-xs rounded-full font-bold transition-all">
+                        Svuota
+                    </button>
+                </div>
+                <p class="text-xs text-slate-500 mb-3">Muovi il dito o il mouse sullo schermo. Segui la scia luminosa che svanisce.</p>
+                
+                <div class="relative w-full aspect-[4/3] rounded-2xl overflow-hidden bg-slate-900 shadow-inner border border-slate-700">
+                    <canvas id="zen-canvas" class="w-full h-full block cursor-crosshair"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div id="page-sounds" class="page-content w-full">
+            <div class="bg-white/80 backdrop-blur-md rounded-3xl p-6 shadow-xl border border-white/50 text-center">
+                
+                <div class="mb-4 py-2 px-4 bg-sky-100/80 border border-sky-200 rounded-full text-sky-700 font-bold text-sm flex items-center justify-center gap-2 shadow-sm">
+                    <i class="fa-solid fa-star text-amber-400"></i>
+                    <span>Zulla sei forte</span>
+                    <i class="fa-solid fa-star text-amber-400"></i>
+                </div>
+
+                <h2 class="text-xl font-bold text-slate-700 mb-2">Atmosfere di Quiete</h2>
+                <p class="text-xs text-slate-500 mb-6">Attiva i suoni di sottofondo. Puoi mixarli tra loro per creare la tua oasi ideale.</p>
+                
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between p-4 bg-slate-50 rounded-2xl border border-slate-100">
+                        <div class="flex items-center gap-3">
+                            <span class="text-2xl">🌧️</span>
+                            <div class="text-left">
+                                <p class="font-bold text-sm text-slate-700">Pioggia Leggera</p>
+                                <p class="text-xs text-slate-400">Rilassa la mente</p>
+                            </div>
+                        </div>
+                        <button id="sound-rain" onclick="toggleAtmosphere('rain')" class="w-12 h-12 bg-slate-200 rounded-full flex items-center justify-center text-slate-600 transition-all focus:outline-none">
+                            <i class="fa-solid fa-play"></i>
+                        </button>
+                    </div>
+
+                    <div class="flex items-center justify-between p-4 bg-slate-50 rounded-2xl border border-slate-100">
+                        <div class="flex items-center gap-3">
+                            <span class="text-2xl">🌊</span>
+                            <div class="text-left">
+                                <p class="font-bold text-sm text-slate-700">Onde Oceaniche</p>
+                                <p class="text-xs text-slate-400">Cullano i pensieri</p>
+                            </div>
+                        </div>
+                        <button id="sound-waves" onclick="toggleAtmosphere('waves')" class="w-12 h-12 bg-slate-200 rounded-full flex items-center justify-center text-slate-600 transition-all focus:outline-none">
+                            <i class="fa-solid fa-play"></i>
+                        </button>
+                    </div>
+
+                    <div class="p-4 bg-indigo-50 rounded-2xl border border-indigo-100">
+                        <p class="font-bold text-xs text-indigo-700 uppercase tracking-wider mb-2">Campana Tibetana Rilassante</p>
+                        <button onclick="strikeTibetanBowl()" class="w-full py-3 bg-indigo-500 hover:bg-indigo-600 text-white rounded-xl font-bold shadow-md transition-all flex items-center justify-center gap-2">
+                            🔔 Suona la Campana
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <nav class="fixed bottom-0 left-0 right-0 bg-white/90 backdrop-blur-md border-t border-slate-200 py-2 px-6 flex justify-around items-center z-50 shadow-lg">
+        <button onclick="navigateTo('home')" id="nav-home" class="flex flex-col items-center gap-1 text-sky-500 transition-all focus:outline-none">
+            <i class="fa-solid fa-house text-lg"></i>
+            <span class="text-[10px] font-bold">Home</span>
+        </button>
+        <button onclick="navigateTo('breathe')" id="nav-breathe" class="flex flex-col items-center gap-1 text-slate-400 hover:text-sky-500 transition-all focus:outline-none">
+            <i class="fa-solid fa-wind text-lg"></i>
+            <span class="text-[10px] font-bold">Respiro</span>
+        </button>
+        <button onclick="navigateTo('vent')" id="nav-vent" class="flex flex-col items-center gap-1 text-slate-400 hover:text-sky-500 transition-all focus:outline-none">
+            <i class="fa-solid fa-fire text-lg"></i>
+            <span class="text-[10px] font-bold">Sfogo</span>
+        </button>
+        <button onclick="navigateTo('bubble')" id="nav-bubble" class="flex flex-col items-center gap-1 text-slate-400 hover:text-sky-500 transition-all focus:outline-none">
+            <i class="fa-solid fa-circle-dot text-lg"></i>
+            <span class="text-[10px] font-bold">Bubble</span>
+        </button>
+        <button onclick="navigateTo('draw')" id="nav-draw" class="flex flex-col items-center gap-1 text-slate-400 hover:text-sky-500 transition-all focus:outline-none">
+            <i class="fa-solid fa-pen-fancy text-lg"></i>
+            <span class="text-[10px] font-bold">Tratto</span>
+        </button>
+        <button onclick="navigateTo('sounds')" id="nav-sounds" class="flex flex-col items-center gap-1 text-slate-400 hover:text-sky-500 transition-all focus:outline-none">
+            <i class="fa-solid fa-music text-lg"></i>
+            <span class="text-[10px] font-bold">Suoni</span>
+        </button>
+    </nav>
+
+    <script>
+        // ================= SISTEMA DI NAVIGAZIONE A SCHEDE =================
+        function navigateTo(pageId) {
+            document.querySelectorAll('.page-content').forEach(page => {
+                page.classList.remove('active');
+            });
+            const activePage = document.getElementById(`page-${pageId}`);
+            if (activePage) activePage.classList.add('active');
+
+            document.querySelectorAll('nav button').
